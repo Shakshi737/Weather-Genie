@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherGenie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="weather-dashboard dark-theme">
+        <header class="main-header">
+            <h1>WeatherGenie <img src="images\logo.png" alt="Logo" style="height: 38px; vertical-align: middle; margin-left: 10px; border-radius: 8px; height: 8vh;"></h1>
+            <div class="search-controls">
+                <input type="text" id="city-input" placeholder="Enter city name..." aria-label="City name">
+                <button id="search-btn" type="button">Search</button>
+                <button id="location-btn" type="button" class="location-btn">Current Location</button>
+            </div>
+        </header>
+        <main class="dashboard-main">
+            <div class="top-row">
+                <div class="left-col">
+                    <div class="now-card">
+                        <div class="now-city">
+                            <span class="city-icon">&#x1F4CD;</span>
+                            <span class="city-name" id="city-name">--</span>
+                        </div>
+                        <div class="now-temp" id="now-temp">--°C <span class="weather-icon" id="weather-icon">&#x1F321;&#xFE0F;</span></div>
+                        <div class="now-desc" id="now-desc">--</div>
+                        <div class="now-date" id="now-date">--</div>
+                        <div class="now-feelslike">Feels Like <span id="feelslike">--</span></div>
+                    </div>
+                    <div class="now-map" style="margin-top: 18px; display: flex; justify-content: center;">
+                        <iframe id="weather-map" title="City Map" width="340" height="140" style="border-radius: 10px; border: 1px solid #444; box-shadow: 0 2px 8px rgba(0,0,0,0.08);" src="https://www.openstreetmap.org/export/embed.html?bbox=77.2090%2C28.6139%2C77.2290%2C28.6339&amp;layer=mapnik" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="right-col">
+                    <section class="highlights">
+                        <h2>Today's Highlights <span>&#x2728;</span></h2>
+                        <div class="highlights-grid">
+                            <div class="highlight-aqi">
+                                <div class="highlight-title">Air Quality Index <span>&#x1F32C;&#xFE0F;</span></div>
+                                <div class="highlight-value" id="aqi-main">--</div>
+                                <div class="highlight-status" id="aqi-status">--</div>
+                                <div class="highlight-pollutants" id="aqi-pollutants">--</div>
+                            </div>
+                            <div class="highlight-sun">
+                                <div class="highlight-title">Sunrise & Sunset <span>&#x1F305;</span></div>
+                                <div class="highlight-sunrise">Sunrise <span id="sunrise">--</span></div>
+                                <div class="highlight-sunset">Sunset <span id="sunset">--</span></div>
+                            </div>
+                            <div class="highlight-humidity">
+                                <div class="highlight-title">Humidity <span>&#x1F4A7;</span></div>
+                                <div class="highlight-value" id="humidity">--</div>
+                            </div>
+                            <div class="highlight-pressure">
+                                <div class="highlight-title">Pressure <span>&#x1F39A;&#xFE0F;</span></div>
+                                <div class="highlight-value" id="pressure">--</div>
+                            </div>
+                            <div class="highlight-visibility">
+                                <div class="highlight-title">Visibility <span>&#x1F441;&#xFE0F;</span></div>
+                                <div class="highlight-value" id="visibility">--</div>
+                            </div>
+                            <div class="highlight-wind">
+                                <div class="highlight-title">Wind Speed <span>&#x1FA81;</span></div>
+                                <div class="highlight-value" id="wind">--</div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="middle-row">
+                <div class="forecast-card">
+                    <h2>5 days Forecast <span>&#x1F5D3;&#xFE0F;</span></h2>
+                    <ul id="forecast-list">
+                        <!-- Forecast items will be rendered here -->
+                    </ul>
+                </div>
+                <div class="rainfall-card">
+            <h2>Rainfall Graph <span>&#x1F327;&#xFE0F;</span></h2>
+            <canvas id="rainfallChart" width="320" height="120"></canvas>
+                </div>
+            </div>
+            <div class="bottom-row">
+                <div class="hourly-card">
+                    <h2 style="margin-left:16px;">Temperature Throughout the Day <span>&#x1F31E;</span></h2>
+                    <div class="hourly-scroll">
+                        <ul id="hourly-list">
+                            <!-- Hourly forecast will be rendered here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="main-footer">
+            <p>Made with Love <span style="color:#ff4d4d; font-size:1.2em;">&#x2764;&#xFE0F and Care;</span></p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
